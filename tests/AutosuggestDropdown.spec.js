@@ -1,9 +1,9 @@
 import{test,expect} from '@playwright/test';
 test('Autosuggest Dropdown Selection', async ({ page }) => {
-    await page.goto('https://www.redbus.in/');
-    await page.locator('#src').fill('Delhi');
-    await page.waitForSelector("//li[contains(@class,'sc-iwsKbI')]/div/text{1}")
-    const options = await page.$$("//li[contains(@class,'sc-iwsKbI')]/div/text{1}");
+    await page.goto('https://www.google.com/');
+    await page.locator('textarea[name="q"]').fill('Delhi');
+    await page.waitForSelector('ul[role="listbox"] li');
+    const options = await page.$$('ul[role="listbox"] li');
 
     for (const option of options) 
     {
